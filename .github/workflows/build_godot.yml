@@ -50,9 +50,11 @@ jobs:
           export/android/debug_keystore_pass = "android"
           SETTINGS
 
-      - name: Export APK
+      - name: Import Assets & Export APK
         run: |
           mkdir -p build
+          printf '\nkeystore/debug="%s/.android/debug.keystore"\nkeystore/debug_user="androiddebugkey"\nkeystore/debug_password="android"\n' "$HOME" >> export_presets.cfg
+          godot --headless --path . --import || true
           godot --headless --path . --verbose --export-debug "Android" build/GameHasilAI.apk
 
       - name: Upload APK Artifact
