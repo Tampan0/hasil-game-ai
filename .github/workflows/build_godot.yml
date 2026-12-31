@@ -44,4 +44,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GameHasilAI-APK
-          path: ${{ steps.export.outputs.build_directory }}/GameHasilAI.apk
+          path: ${{ steps.export.outputs.build_directory }}/*.apk
