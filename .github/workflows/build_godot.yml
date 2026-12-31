@@ -1,0 +1,31 @@
+name: Build Godot 4 Android APK
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  export-android:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v4
+
+      - name: Setup Export Templates & Keystore
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates/4.3.stable
+          mv /root/.local/share/godot/export_templates/*/* ~/.local/share/godot/export_templates/4.3.stable/ || true
+          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
+
+      - name: Export APK
+        run: |
+          mkdir -p build
+          godot --headless --verbose --export-debug "Android" build/GameHasilAI.apk
+
+      - name: Upload Game APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GameHasilAI-APK
+          path: build/GameHasilAI.apk
