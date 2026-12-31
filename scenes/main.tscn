@@ -1,43 +1,6 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=2 format=3 uid="uid://maincity"]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
-[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
-[ext_resource type="Script" path="res://scripts/car.gd" id="3_car"]
-
-[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
-
-[sub_resource type="Sky" id="sky"]
-sky_material = SubResource("sky_mat")
-
-[sub_resource type="Environment" id="env"]
-background_mode = 2
-background_sky = SubResource("sky")
-ambient_light_mode = 3
-ambient_light_energy = 0.2
 
 [node name="Main" type="Node3D"]
 script = ExtResource("1_main")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("env")
-
-[node name="Player" type="CharacterBody3D" parent="."]
-script = ExtResource("2_player")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
-
-[node name="Camera3D" type="Camera3D" parent="Player"]
-position = Vector3(0, 2, -5)
-
-[node name="Car" type="Node3D" parent="."]
-script = ExtResource("3_car")
-position = Vector3(5, 0, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Car"]
-
-[node name="HUD" type="CanvasLayer" parent="."]
-
-[node name="MinimapCamera" type="Camera3D" parent="."]
-position = Vector3(0, 50, 0)
-
-[node name="EngineAudio" type="AudioStreamPlayer" parent="."]

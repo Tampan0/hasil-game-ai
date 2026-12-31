@@ -1,6 +1,31 @@
-[gd_scene load_steps=2 format=3]
+; Engine configuration file.
+config_version=5
 
-[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[application]
 
-[node name="Main" type="Node3D"]
-script = ExtResource("1_main")
+config/name="NeonCityNights"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=0
+
+[input]
+
+ui_accept={
+"deadzone": 0.5,
+"events": []
+}
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+environment/defaults/default_clear_color=Color(0.02, 0.02, 0.05, 1)
+anti_aliasing/quality/msaa_3d=2
